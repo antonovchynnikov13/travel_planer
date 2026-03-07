@@ -1,0 +1,9 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+alembic
+aiosqlite
+httpx
+pydantic
+pydantic-settings
+python-dotenv
