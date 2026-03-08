@@ -1,6 +1,7 @@
 from fastapi import HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from models.project import ProjectStatus
 from models.project_place import ProjectPlace
 from repositories.place_repo import PlaceRepository
 from repositories.project_repo import ProjectRepository
@@ -71,11 +72,8 @@ class PlaceService:
         if updates:
             place = await self.place_repo.update(place, **updates)
 
-            # If marked visited, check if all places are now visited → complete project
             if is_visited:
-                from services.project_service import ProjectService
-                project_service = ProjectService(self.db)
-                await project_service.check_and_complete_project(project_id)
+                await self._complete_project_if_all_visited(project_id)
 
             await self.db.commit()
             await self.db.refresh(place)
@@ -86,3 +84,8 @@ class PlaceService:
         project = await self.project_repo.get_by_id(project_id)
         if not project:
             raise HTTPException(status_code=404, detail="Project not found")
+
+    async def _complete_project_if_all_visited(self, project_id: int) -> None:
+        project = await self.project_repo.get_by_id(project_id)
+        if project and project.places and all(p.is_visited for p in project.places):
+            await self.project_repo.update(project, status=ProjectStatus.completed)

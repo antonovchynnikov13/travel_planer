@@ -36,7 +36,6 @@ async def update_place(
     body: PlaceUpdate,
     db: AsyncSession = Depends(get_db),
 ):
-    unset_notes = "notes" not in body.model_fields_set or body.notes is None
     return await PlaceService(db).update_place(
         project_id=project_id,
         place_id=place_id,

@@ -1,7 +1,7 @@
 from fastapi import HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from models.project import Project, ProjectStatus
+from models.project import Project
 from repositories.place_repo import PlaceRepository
 from repositories.project_repo import ProjectRepository
 from services.external_api import get_artwork_by_id
@@ -92,8 +92,3 @@ class ProjectService:
         await self.project_repo.delete(project)
         await self.db.commit()
 
-    async def check_and_complete_project(self, project_id: int) -> None:
-        """Mark project as completed if all places are visited."""
-        project = await self.project_repo.get_by_id(project_id)
-        if project and project.places and all(p.is_visited for p in project.places):
-            await self.project_repo.update(project, status=ProjectStatus.completed)

@@ -32,8 +32,7 @@ class ProjectRepository:
 
     async def update(self, project: Project, **kwargs) -> Project:
         for key, value in kwargs.items():
-            if value is not None or key in kwargs:
-                setattr(project, key, value)
+            setattr(project, key, value)
         await self.db.flush()
         await self.db.refresh(project)
         return project
