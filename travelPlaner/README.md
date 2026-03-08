@@ -78,6 +78,7 @@ npm run dev
 |----------|---------|-------------|
 | `DATABASE_URL` | `sqlite+aiosqlite:///./travel_planner.db` | SQLAlchemy database URL |
 | `ART_INSTITUTE_API_BASE_URL` | `https://api.artic.edu/api/v1` | Art Institute API base URL |
+| `CORS_ORIGINS` | `["http://localhost:3000"]` | Allowed CORS origins (JSON array) |
 
 ### Frontend (`.env.local`)
 
